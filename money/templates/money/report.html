@@ -1,0 +1,46 @@
+{% extends 'todo/base.html' %} {% block content %}
+<h1>Generate Report</h1>
+<form method="get">
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Generate</button>
+</form>
+
+{% if start %}
+<h2>Report from {{ start }} to {{ end }}</h2>
+<table class="table">
+  <tr>
+    <th>Credits (Income)</th>
+    <td>₹{{ credits }}</td>
+  </tr>
+  <tr>
+    <th>Expenses</th>
+    <td>₹{{ expenses }}</td>
+  </tr>
+  <tr>
+    <th>Spent on Assets</th>
+    <td>₹{{ assets_spent }}</td>
+  </tr>
+  <tr>
+    <th>Spent on Liabilities</th>
+    <td>₹{{ liabilities_spent }}</td>
+  </tr>
+  <tr>
+    <th>Total Debits (Spending)</th>
+    <td>₹{{ total_debits }}</td>
+  </tr>
+  <tr>
+    <th>Net Income</th>
+    <td>₹{{ net_income }}</td>
+  </tr>
+</table>
+<a
+  href="{% url 'report_csv' start=start|date:'Y-m-d' end=end|date:'Y-m-d' %}"
+  class="btn btn-primary"
+  >Download CSV</a
+>
+{% endif %}
+
+<a href="{% url 'money_dashboard' %}" class="btn btn-secondary"
+  >Back to Dashboard</a
+>
+{% endblock %}

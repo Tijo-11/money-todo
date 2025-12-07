@@ -1,0 +1,66 @@
+<!-- FILE: home.html -->
+{% extends 'todo/base.html' %} {% block content %}
+
+<div class="text-center py-4">
+  <h1 class="display-5 fw-bold mb-3">Complete the Works and Get Rich</h1>
+
+  <p class="lead text-muted mb-4">
+    Track your projects, manage tasks, and build your wealthy future.
+  </p>
+
+  <div class="my-4">
+    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4 mx-2"
+      >Get Started</a
+    >
+    <a
+      href="{% url 'login' %}"
+      class="btn btn-outline-secondary btn-lg px-4 mx-2"
+      >Login</a
+    >
+  </div>
+
+  <!-- Quotes -->
+  <h2 class="mt-5 mb-3 fw-semibold">💡 Inspirational Wealth Quotes</h2>
+
+  <div class="row justify-content-center">
+    {% for quote in quotes %}
+    <div class="col-md-8 mb-3">
+      <div class="p-4 bg-white shadow-sm rounded-3">
+        <blockquote class="blockquote text-center mb-0">
+          <p class="mb-2 fst-italic">"{{ quote.text }}"</p>
+          <footer class="blockquote-footer">{{ quote.author }}</footer>
+        </blockquote>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Images -->
+  <h2 class="mt-5 mb-3 fw-semibold">🔥 Wealth</h2>
+
+  <div class="row gy-4">
+    <div class="col-md-4">
+      <img
+        src="http://www.fearlessmotivation.com/wp-content/uploads/2015/06/qoutes-on-success-on-wealth.jpg"
+        class="img-fluid rounded shadow-sm"
+        alt="Success and Wealth Quote"
+      />
+    </div>
+    <div class="col-md-4">
+      <img
+        src="http://www.fearlessmotivation.com/wp-content/uploads/2015/06/wealth-quotes-5.jpg"
+        class="img-fluid rounded shadow-sm"
+        alt="Wealth Motivation"
+      />
+    </div>
+    <div class="col-md-4">
+      <img
+        src="https://i.pinimg.com/736x/ae/c4/63/aec463f985cdda8fb742498dc859a400.jpg"
+        class="img-fluid rounded shadow-sm"
+        alt="Inspirational Success"
+      />
+    </div>
+  </div>
+</div>
+
+{% endblock %}

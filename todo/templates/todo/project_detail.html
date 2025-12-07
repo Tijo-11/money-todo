@@ -1,0 +1,90 @@
+{% extends 'todo/base.html' %} {% block content %}
+
+<div class="mb-4">
+  <h1 class="fw-bold">{{ project.name }}</h1>
+  <p class="text-muted">{{ project.description }}</p>
+
+  <div class="d-flex gap-2 mt-3">
+    <a href="{% url 'project_update' pk=project.pk %}" class="btn btn-warning"
+      >Edit Project</a
+    >
+    <a href="{% url 'project_delete' pk=project.pk %}" class="btn btn-danger"
+      >Delete Project</a
+    >
+    <a
+      href="{% url 'task_create' project_pk=project.pk %}"
+      class="btn btn-primary"
+      >Add Task</a
+    >
+  </div>
+</div>
+
+<hr />
+
+<h2 class="mt-4 mb-3">Pending Tasks</h2>
+<div class="card shadow-sm mb-4">
+  <ul class="list-group list-group-flush">
+    {% for task in tasks %}
+    <li
+      class="list-group-item py-3 {% if task.completed %}text-muted{% endif %}"
+    >
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="fw-semibold">{{ task.title }}</span>
+          <div class="small text-muted">
+            {{ task.description|truncatewords:10 }}
+          </div>
+        </div>
+
+        <div>
+          <a
+            href="{% url 'task_update' project_pk=project.pk pk=task.pk %}"
+            class="btn btn-sm btn-outline-warning me-2"
+            >Edit</a
+          >
+          <a
+            href="{% url 'task_delete' project_pk=project.pk pk=task.pk %}"
+            class="btn btn-sm btn-outline-danger"
+            >Delete</a
+          >
+        </div>
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-center py-4">No pending tasks.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<h2 class="mt-4 mb-3">Completed Tasks</h2>
+<div class="card shadow-sm">
+  <ul class="list-group list-group-flush">
+    {% for task in completed_tasks %}
+    <li class="list-group-item py-3 text-success">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="fw-semibold">{{ task.title }}</span>
+          <div class="small">{{ task.description|truncatewords:10 }}</div>
+        </div>
+
+        <div>
+          <a
+            href="{% url 'task_update' project_pk=project.pk pk=task.pk %}"
+            class="btn btn-sm btn-outline-warning me-2"
+            >Edit</a
+          >
+          <a
+            href="{% url 'task_delete' project_pk=project.pk pk=task.pk %}"
+            class="btn btn-sm btn-outline-danger"
+            >Delete</a
+          >
+        </div>
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-center py-4">No completed tasks yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

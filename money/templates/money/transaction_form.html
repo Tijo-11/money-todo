@@ -1,0 +1,36 @@
+{% extends 'todo/base.html' %} {% block content %}
+<h1>{{ title }}</h1>
+<form method="post" id="transactionForm">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{% url 'transaction_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const typeSelect = document.querySelector("#id_type");
+    const categorySelect = document.querySelector("#id_category");
+    const assetField = document.querySelector("#id_asset").parentElement;
+    const liabilityField =
+      document.querySelector("#id_liability").parentElement;
+
+    function toggleFields() {
+      const type = typeSelect.value;
+      const category = categorySelect.value;
+
+      categorySelect.disabled = type === "credit";
+      assetField.style.display =
+        type === "debit" && category === "asset" ? "block" : "none";
+      liabilityField.style.display =
+        type === "debit" && category === "liability" ? "block" : "none";
+
+      if (type === "credit") {
+        categorySelect.value = "";
+      }
+    }
+
+    typeSelect.addEventListener("change", toggleFields);
+    categorySelect.addEventListener("change", toggleFields);
+    toggleFields(); // Initial
+  });
+</script>
+{% endblock %}

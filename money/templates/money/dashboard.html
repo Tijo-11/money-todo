@@ -1,0 +1,228 @@
+{% extends 'todo/base.html' %} {% block content %}
+
+<div class="mb-4">
+  <h1 class="fw-bold">Money Management Dashboard</h1>
+  <p class="text-muted">
+    Based on Rich Dad Poor Dad: Build assets that generate income!
+  </p>
+</div>
+
+<!-- Net Worth Card -->
+<div class="card shadow-sm mb-4 p-4 text-center">
+  <h3 class="fw-semibold mb-1">Net Worth</h3>
+  <h1 class="text-success fw-bold">₹{{ net_worth }}</h1>
+</div>
+
+<!-- Month Summary -->
+<div class="card shadow-sm mb-5">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Current Month Summary</h4>
+  </div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <tr>
+        <th class="w-50">Credits (Income)</th>
+        <td>₹{{ current_credits }}</td>
+      </tr>
+      <tr>
+        <th>Expenses</th>
+        <td>₹{{ current_expenses }}</td>
+      </tr>
+      <tr>
+        <th>Spent on Assets</th>
+        <td>₹{{ current_assets_spent }}</td>
+      </tr>
+      <tr>
+        <th>Spent on Liabilities</th>
+        <td>₹{{ current_liabilities_spent }}</td>
+      </tr>
+      <tr>
+        <th>Total Debits</th>
+        <td>₹{{ current_debits }}</td>
+      </tr>
+      <tr class="table-info">
+        <th>Net Income</th>
+        <td class="fw-bold">₹{{ current_net }}</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- Assets -->
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h3 class="fw-semibold">
+    <a href="{% url 'asset_list' %}" class="text-decoration-none">Assets</a>
+  </h3>
+  <a href="{% url 'asset_create' %}" class="btn btn-primary">Add Asset</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <ul class="list-group list-group-flush">
+    {% for asset in assets %}
+    <li class="list-group-item py-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="fw-semibold">{{ asset.name }}</span>
+          <div class="text-muted small">₹{{ asset.value }}</div>
+        </div>
+
+        <div>
+          <a
+            href="{% url 'asset_update' pk=asset.pk %}"
+            class="btn btn-sm btn-outline-warning me-2"
+            >Edit</a
+          >
+          <a
+            href="{% url 'asset_delete' pk=asset.pk %}"
+            class="btn btn-sm btn-outline-danger"
+            >Delete</a
+          >
+        </div>
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-center py-3">No assets yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- Liabilities -->
+<div class="d-flex justify-content-between align-items-center mb-2 mt-4">
+  <h3 class="fw-semibold">
+    <a href="{% url 'liability_list' %}" class="text-decoration-none"
+      >Liabilities</a
+    >
+  </h3>
+  <a href="{% url 'liability_create' %}" class="btn btn-primary"
+    >Add Liability</a
+  >
+</div>
+
+<div class="card shadow-sm mb-5">
+  <ul class="list-group list-group-flush">
+    {% for liability in liabilities %}
+    <li class="list-group-item py-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <span class="fw-semibold">{{ liability.name }}</span>
+          <div class="text-muted small">₹{{ liability.value }}</div>
+        </div>
+
+        <div>
+          <a
+            href="{% url 'liability_update' pk=liability.pk %}"
+            class="btn btn-sm btn-outline-warning me-2"
+            >Edit</a
+          >
+          <a
+            href="{% url 'liability_delete' pk=liability.pk %}"
+            class="btn btn-sm btn-outline-danger"
+            >Delete</a
+          >
+        </div>
+      </div>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-center py-3">No liabilities yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<!-- Recent Transactions -->
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h3 class="fw-semibold">
+    <a href="{% url 'transaction_list' %}" class="text-decoration-none"
+      >Recent Transactions</a
+    >
+  </h3>
+  <a href="{% url 'transaction_create' %}" class="btn btn-primary"
+    >Add Transaction</a
+  >
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for trans in transactions %}
+        <tr>
+          <td>{{ trans.date }}</td>
+          <td>{{ trans.type }}</td>
+          <td>{{ trans.category|default:'N/A' }}</td>
+          <td class="fw-semibold">₹{{ trans.amount }}</td>
+          <td>
+            <a
+              href="{% url 'transaction_update' pk=trans.pk %}"
+              class="btn btn-sm btn-outline-warning me-2"
+              >Edit</a
+            >
+            <a
+              href="{% url 'transaction_delete' pk=trans.pk %}"
+              class="btn btn-sm btn-outline-danger"
+              >Delete</a
+            >
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center py-3">No transactions yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="d-flex gap-3 mb-5">
+  <a href="{% url 'transaction_list' %}" class="btn btn-secondary"
+    >View All Transactions</a
+  >
+  <a href="{% url 'report' %}" class="btn btn-info text-white"
+    >Generate Report</a
+  >
+  <a href="{% url 'monthly_reports' %}" class="btn btn-info text-white"
+    >Monthly Reports</a
+  >
+</div>
+
+<!-- Quotes -->
+<h3 class="fw-semibold mt-5">Inspirational Quotes</h3>
+<ul class="list-group mb-4">
+  {% for quote in quotes %}
+  <li class="list-group-item">{{ quote }}</li>
+  {% endfor %}
+</ul>
+
+<!-- Images -->
+<h3 class="fw-semibold">Visuals from Rich Dad Poor Dad</h3>
+<div class="row mt-3">
+  <div class="col-md-4 mb-3">
+    <img
+      src="https://images.squarespace-cdn.com/content/v1/62a18f6096c515791df55217/3772a525-2c03-4323-8f81-e296c5028d5a/Webpage+books-3.png"
+      class="img-fluid rounded shadow-sm"
+    />
+  </div>
+  <div class="col-md-4 mb-3">
+    <img
+      src="https://i.ytimg.com/vi/8q41mo0fg0M/maxresdefault.jpg"
+      class="img-fluid rounded shadow-sm"
+    />
+  </div>
+  <div class="col-md-4 mb-3">
+    <img
+      src="https://moneyandcake.com/wp-content/uploads/2023/09/Cashflow-Quadrant-Review-1-1024x576.jpg"
+      class="img-fluid rounded shadow-sm"
+    />
+  </div>
+</div>
+
+{% endblock %}

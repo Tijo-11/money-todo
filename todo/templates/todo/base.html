@@ -1,0 +1,124 @@
+<!-- FILE: base.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Rich Dad App{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom minimal styling improvements -->
+    <style>
+      body {
+        background: #f7f9fc;
+      }
+
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .navbar-brand {
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+
+      .nav-link {
+        font-weight: 500;
+      }
+
+      .content-wrapper {
+        max-width: 960px;
+      }
+
+      .alert {
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fs-5" href="{% url 'home' %}">
+          💰 Complete the Works and Get Rich
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'project_list' %}">📝 To-Do</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'money_dashboard' %}"
+                >💵 Money</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+
+          <ul class="navbar-nav ms-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item d-flex align-items-center px-2 fw-semibold">
+              Hello, {{ user.username }}
+            </li>
+
+            <li class="nav-item">
+              <form action="{% url 'logout' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="btn btn-outline-danger btn-sm px-3 ms-lg-2"
+                >
+                  Logout
+                </button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="btn btn-primary btn-sm mx-1" href="{% url 'login' %}"
+                >Login</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="btn btn-outline-secondary btn-sm mx-1"
+                href="{% url 'register' %}"
+                >Register</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container content-wrapper mt-4">
+      {% if messages %} {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+      {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'todo/base.html' %} {% block content %}
+<h1>Delete Project: {{ project.name }}?</h1>
+<p>Are you sure? This will delete all associated tasks.</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Yes, Delete</button>
+  <a href="{% url 'project_detail' pk=project.pk %}" class="btn btn-secondary"
+    >Cancel</a
+  >
+</form>
+{% endblock %}
